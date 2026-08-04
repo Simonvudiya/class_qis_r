@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NGAN – R for Agricultural Data Analysis</title>
+    <title>NGAN – Next Generation Agricultural Network</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <style>
         /* ===== RESET & BASE ===== */
@@ -12,6 +12,7 @@
             padding: 0;
             box-sizing: border-box;
         }
+
         :root {
             --gold: #FFD700;
             --gold-secondary: #F4B400;
@@ -20,45 +21,224 @@
             --white: #FFFFFF;
             --dark: #2C3E50;
             --shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-            --radius: 12px;
+            --radius: 16px;
             --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
         html {
             scroll-behavior: smooth;
         }
+
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background: #faf8f5;
             color: var(--dark);
-            line-height: 1.7;
+            line-height: 1.6;
         }
+
         a {
             text-decoration: none;
             color: inherit;
         }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
         }
-        /* ===== GRADIENT ===== */
+
+        /* ===== GRADIENT UTILITY ===== */
         .gold-gradient {
             background: linear-gradient(135deg, #FFD700 0%, #F4B400 25%, #F39C12 60%, #E67E22 100%);
         }
+
         .gold-gradient-text {
             background: linear-gradient(135deg, #FFD700 0%, #F4B400 40%, #F39C12 70%, #E67E22 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
+
+        /* ===== HEADER / NAVIGATION ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.10);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--white);
+            background: linear-gradient(135deg, #FFD700, #E67E22);
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.7rem;
+            color: var(--deep-orange);
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigation */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--dark);
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            color: var(--dark);
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: linear-gradient(135deg, #FFD700, #F39C12);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.30);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            margin-top: 80px;
+            padding: 60px 0 80px;
+            background: linear-gradient(145deg, #fefcf8 0%, #f8f3ec 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 60%;
+            height: 80%;
+            background: radial-gradient(ellipse, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--deep-orange);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.1rem;
+            color: #5a6a7a;
+            margin-bottom: 28px;
+            max-width: 480px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700, #F39C12);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 4px 16px;
+            border-radius: 40px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 24px;
+            padding: 12px 28px;
             border-radius: 60px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             border: none;
             cursor: pointer;
             transition: var(--transition);
@@ -66,27 +246,485 @@
             color: var(--dark);
             box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
         }
+
         .btn-primary {
             background: linear-gradient(135deg, #FFD700, #F39C12);
             color: var(--white);
             box-shadow: 0 4px 20px rgba(243, 156, 18, 0.35);
         }
+
         .btn-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 30px rgba(243, 156, 18, 0.45);
         }
+
         .btn-outline {
             background: transparent;
             border: 2px solid var(--deep-orange);
             color: var(--deep-orange);
         }
+
         .btn-outline:hover {
             background: var(--deep-orange);
             color: var(--white);
             transform: translateY(-2px);
         }
-        .btn-sm {
-            padding: 6px 16px;
+
+        .btn-white {
+            background: var(--white);
+            color: var(--deep-orange);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid rgba(255, 215, 0, 0.20);
+            text-align: center;
+        }
+
+        .hero-card .big-icon {
+            font-size: 4rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hero-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .hero-card p {
+            color: #6a7a8a;
+            font-size: 0.9rem;
+        }
+
+        .hero-card .stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #f0ebe4;
+        }
+
+        .hero-card .stats span {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--deep-orange);
+        }
+
+        /* ===== SECTION COMMON ===== */
+        section {
+            padding: 72px 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--deep-orange);
+            background: rgba(230, 126, 34, 0.10);
+            padding: 4px 16px;
+            border-radius: 40px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-sub {
+            font-size: 1.05rem;
+            color: #5a6a7a;
+            max-width: 640px;
+        }
+
+        .section-title .gold-gradient-text {
+            display: inline-block;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-header.centered {
+            text-align: center;
+        }
+
+        .section-header.centered .section-sub {
+            margin: 0 auto;
+        }
+
+        /* ===== INTRODUCTION ===== */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .intro-text p {
+            margin-bottom: 16px;
+            color: #3a4a5a;
+        }
+
+        .intro-text .highlight {
+            background: linear-gradient(135deg, #FFD700, #F39C12);
+            color: var(--white);
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .intro-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 24px 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+            border-left: 4px solid var(--gold);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--deep-orange);
+            display: block;
+        }
+
+        .stat-card .label {
+            font-size: 0.85rem;
+            color: #5a6a7a;
+        }
+
+        /* ===== HISTORY ===== */
+        .history-section {
+            background: linear-gradient(145deg, #fefcf8, #f8f3ec);
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .history-image {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+        }
+
+        .history-image .emoji-big {
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .history-image h4 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .history-image p {
+            color: #5a6a7a;
+            font-size: 0.9rem;
+        }
+
+        .history-text .story-quote {
+            background: var(--white);
+            padding: 24px 28px;
+            border-radius: var(--radius);
+            border-left: 6px solid var(--gold);
+            margin: 16px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .history-text .story-quote i {
+            color: var(--deep-orange);
+            margin-right: 8px;
+        }
+
+        /* ===== QGIS FACTS ===== */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .fact-item {
+            background: var(--white);
+            padding: 20px 22px;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 215, 0, 0.08);
+        }
+
+        .fact-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: rgba(255, 215, 0, 0.25);
+        }
+
+        .fact-item .icon {
+            font-size: 1.4rem;
+            color: var(--deep-orange);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .fact-item p {
+            font-size: 0.92rem;
+            color: #3a4a5a;
+        }
+
+        /* ===== INSTALLATION ===== */
+        .install-section {
+            background: linear-gradient(145deg, #fefcf8, #f8f3ec);
+        }
+
+        .install-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .install-steps {
+            background: var(--white);
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .install-steps ol {
+            padding-left: 24px;
+            margin-top: 8px;
+        }
+
+        .install-steps li {
+            margin-bottom: 8px;
+            padding-left: 4px;
+            color: #3a4a5a;
+        }
+
+        .install-steps li::marker {
+            color: var(--deep-orange);
+            font-weight: 700;
+        }
+
+        .install-cta {
+            background: linear-gradient(135deg, #FFD700, #F39C12);
+            padding: 32px;
+            border-radius: var(--radius);
+            color: var(--white);
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(243, 156, 18, 0.25);
+        }
+
+        .install-cta h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .install-cta p {
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .install-cta .btn {
+            background: var(--white);
+            color: var(--deep-orange);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+        }
+
+        .install-cta .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== MODULES (QGIS) ===== */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .module-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px 26px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 215, 0, 0.10);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #FFD700, #E67E22);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .module-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: rgba(255, 215, 0, 0.25);
+        }
+
+        .module-card .mod-number {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--deep-orange);
+            background: rgba(230, 126, 34, 0.10);
+            padding: 2px 12px;
+            border-radius: 40px;
+            margin-bottom: 6px;
+        }
+
+        .module-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .module-card p {
+            font-size: 0.92rem;
+            color: #5a6a7a;
+        }
+
+        .module-card .topics {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .module-card .topics span {
+            font-size: 0.7rem;
+            background: #f0ebe4;
+            padding: 2px 12px;
+            border-radius: 40px;
+            color: #4a5a6a;
+        }
+
+        .module-card .module-link {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--deep-orange);
+            background: rgba(230, 126, 34, 0.08);
+            padding: 4px 16px;
+            border-radius: 40px;
+            transition: var(--transition);
+        }
+
+        .module-card .module-link:hover {
+            background: var(--deep-orange);
+            color: var(--white);
+        }
+
+        /* ===== DOWNLOADS ===== */
+        .downloads-section {
+            background: linear-gradient(145deg, #fefcf8, #f8f3ec);
+        }
+
+        .downloads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .download-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px 22px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 215, 0, 0.10);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .download-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: rgba(255, 215, 0, 0.25);
+        }
+
+        .download-card .file-icon {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .download-card h4 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .download-card .file-type {
+            font-size: 0.75rem;
+            color: #7a8a9a;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .download-card .actions {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .download-card .actions .btn-sm {
+            padding: 6px 18px;
             font-size: 0.8rem;
             border-radius: 40px;
             border: none;
@@ -96,343 +734,276 @@
             background: #f0ebe4;
             color: var(--dark);
         }
-        .btn-sm:hover {
+
+        .download-card .actions .btn-sm:hover {
             transform: translateY(-2px);
         }
-        .btn-sm.primary {
+
+        .download-card .actions .btn-sm.primary {
             background: linear-gradient(135deg, #FFD700, #F39C12);
             color: var(--white);
             box-shadow: 0 2px 12px rgba(243, 156, 18, 0.25);
         }
-        .btn-sm.primary:hover {
+
+        .download-card .actions .btn-sm.primary:hover {
             box-shadow: 0 6px 20px rgba(243, 156, 18, 0.35);
         }
-        .btn-sm.outline {
+
+        .download-card .actions .btn-sm.outline {
             background: transparent;
             border: 1.5px solid var(--deep-orange);
             color: var(--deep-orange);
         }
-        .btn-sm.outline:hover {
+
+        .download-card .actions .btn-sm.outline:hover {
             background: var(--deep-orange);
             color: var(--white);
         }
-        /* ===== LAYOUT: SIDEBAR + MAIN ===== */
-        .app-wrapper {
-            display: flex;
-            min-height: 100vh;
-        }
-        /* ===== SIDEBAR ===== */
-        .sidebar {
-            width: 280px;
-            background: var(--white);
-            border-right: 1px solid #eee8e0;
-            padding: 24px 16px 32px;
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100vh;
-            overflow-y: auto;
-            z-index: 1000;
-            transition: transform 0.3s ease;
-            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.04);
-        }
-        .sidebar-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #f0ebe4;
-            margin-bottom: 20px;
-        }
-        .sidebar-brand .logo-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--white);
-            background: linear-gradient(135deg, #FFD700, #E67E22);
-            flex-shrink: 0;
-        }
-        .sidebar-brand .brand-text {
-            font-weight: 700;
-            font-size: 1.0rem;
-            line-height: 1.2;
-        }
-        .sidebar-brand .brand-text span {
-            display: block;
-            font-weight: 400;
-            font-size: 0.65rem;
-            color: var(--deep-orange);
-            letter-spacing: 0.3px;
-        }
-        .sidebar-nav {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-        .sidebar-nav a {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 14px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #4a5a6a;
-            transition: var(--transition);
-        }
-        .sidebar-nav a:hover,
-        .sidebar-nav a.active {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(243, 156, 18, 0.08));
-            color: var(--deep-orange);
-        }
-        .sidebar-nav a i {
-            width: 20px;
-            text-align: center;
-            font-size: 0.95rem;
-            color: var(--deep-orange);
-        }
-        .sidebar-nav .nav-label {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #9a8a7a;
-            padding: 12px 14px 4px;
-            font-weight: 700;
-        }
-        .sidebar-toggle {
-            display: none;
-            position: fixed;
-            top: 16px;
-            left: 16px;
-            z-index: 1100;
-            background: var(--white);
-            border: none;
-            font-size: 1.4rem;
-            padding: 10px 14px;
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            color: var(--dark);
-        }
-        /* ===== MAIN CONTENT ===== */
-        .main-content {
-            margin-left: 280px;
-            flex: 1;
-            padding: 40px 48px 60px;
-            max-width: calc(100% - 280px);
-        }
-        /* ===== HERO ===== */
-        .hero {
-            padding: 32px 0 40px;
-            border-bottom: 1px solid #f0ebe4;
-            margin-bottom: 40px;
-        }
-        .hero h1 {
-            font-size: 2.4rem;
-            font-weight: 800;
-            line-height: 1.2;
-        }
-        .hero .subtitle {
-            font-size: 1.1rem;
-            color: #5a6a7a;
-            margin-top: 4px;
-        }
-        .hero .badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #FFD700, #F39C12);
-            color: var(--white);
-            font-weight: 600;
-            font-size: 0.7rem;
-            padding: 4px 16px;
-            border-radius: 40px;
-            letter-spacing: 0.5px;
-            margin-bottom: 12px;
-        }
-        /* ===== SECTIONS ===== */
-        section {
-            padding: 32px 0 48px;
-            border-bottom: 1px solid #f0ebe4;
-        }
-        section:last-of-type {
-            border-bottom: none;
-        }
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        .section-sub {
-            font-size: 1.0rem;
-            color: #5a6a7a;
-            margin-bottom: 20px;
-        }
-        .section-label {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: var(--deep-orange);
-            background: rgba(230, 126, 34, 0.10);
-            padding: 2px 14px;
-            border-radius: 40px;
-            margin-bottom: 8px;
-        }
-        /* ===== CARDS / GRIDS ===== */
-        .card-grid {
+
+        /* ===== R RESOURCES ===== */
+        .r-resources-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
             gap: 20px;
-            margin-top: 12px;
+            margin-top: 8px;
         }
-        .card {
+
+        .r-card {
             background: var(--white);
             border-radius: var(--radius);
             padding: 20px 22px;
-            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(255, 215, 0, 0.08);
-            transition: var(--transition);
-        }
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow);
-            border-color: rgba(255, 215, 0, 0.20);
-        }
-        .card .icon-lg {
-            font-size: 2rem;
-            display: block;
-            margin-bottom: 6px;
-        }
-        .card h4 {
-            font-size: 1.0rem;
-            margin-bottom: 2px;
-        }
-        .card p {
-            font-size: 0.9rem;
-            color: #5a6a7a;
-        }
-        .card .actions {
-            margin-top: 12px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        /* ===== R CODE BLOCKS ===== */
-        .code-block {
-            background: #1e2a3a;
-            color: #e4e8ed;
-            border-radius: 10px;
-            padding: 16px 20px;
-            margin: 12px 0 16px;
-            font-family: 'JetBrains Mono', 'Fira Code', monospace;
-            font-size: 0.85rem;
-            overflow-x: auto;
-            position: relative;
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
-        .code-block .copy-btn {
-            position: absolute;
-            top: 8px;
-            right: 12px;
-            background: rgba(255, 255, 255, 0.08);
-            border: none;
-            color: #aab;
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-size: 0.7rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-        .code-block .copy-btn:hover {
-            background: rgba(255, 255, 255, 0.16);
-            color: #fff;
-        }
-        .code-block .lang-tag {
-            position: absolute;
-            top: 8px;
-            left: 12px;
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: rgba(255, 255, 255, 0.3);
-        }
-        /* ===== TABLES ===== */
-        .table-wrap {
-            overflow-x: auto;
-            margin: 12px 0 16px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-            background: var(--white);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
-        }
-        th,
-        td {
-            padding: 10px 16px;
-            text-align: left;
-            border-bottom: 1px solid #f0ebe4;
-        }
-        th {
-            background: #f8f3ec;
-            font-weight: 700;
-            color: var(--dark);
-        }
-        tr:last-child td {
-            border-bottom: none;
-        }
-        /* ===== RESOURCES ===== */
-        .resource-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 16px;
-            margin-top: 12px;
-        }
-        .resource-item {
-            background: var(--white);
-            border-radius: var(--radius);
-            padding: 16px 18px;
             border: 1px solid rgba(255, 215, 0, 0.10);
             transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
+            text-align: center;
         }
-        .resource-item:hover {
-            transform: translateY(-3px);
+
+        .r-card:hover {
+            transform: translateY(-4px);
             box-shadow: var(--shadow);
             border-color: rgba(255, 215, 0, 0.25);
         }
-        .resource-item .res-title {
-            font-weight: 600;
-            font-size: 0.9rem;
+
+        .r-card .r-icon {
+            font-size: 2.4rem;
+            display: block;
+            margin-bottom: 6px;
         }
-        .resource-item .res-type {
+
+        .r-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .r-card .r-type {
             font-size: 0.7rem;
             color: #8a9aaa;
             text-transform: uppercase;
             letter-spacing: 0.4px;
         }
-        .resource-item .res-link {
-            margin-top: 6px;
+
+        .r-card .r-link {
+            margin-top: 10px;
+            display: inline-block;
             font-size: 0.8rem;
+            font-weight: 600;
             color: var(--deep-orange);
-            word-break: break-all;
+            background: rgba(230, 126, 34, 0.08);
+            padding: 4px 16px;
+            border-radius: 40px;
+            transition: var(--transition);
         }
-        .resource-item .res-link a {
+
+        .r-card .r-link:hover {
+            background: var(--deep-orange);
+            color: var(--white);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-info .item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: #faf8f5;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .contact-info .item:hover {
+            background: #f5f0ea;
+            transform: translateX(4px);
+        }
+
+        .contact-info .item i {
+            font-size: 1.3rem;
             color: var(--deep-orange);
-            text-decoration: underline;
+            width: 32px;
+            text-align: center;
         }
+
+        .contact-form {
+            background: #faf8f5;
+            padding: 32px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 215, 0, 0.12);
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 16px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--dark);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #e8e2da;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--white);
+            font-family: inherit;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.15);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.80);
+            padding: 48px 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 32px;
+        }
+
+        .footer-brand h3 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            max-width: 340px;
+        }
+
+        .footer-brand .tag {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--gold);
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            margin-top: 8px;
+        }
+
+        .footer-links h4,
+        .footer-social h4 {
+            color: var(--white);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        .footer-social .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .footer-social .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--white);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .footer-social .social-icons a:hover {
+            background: rgba(255, 215, 0, 0.20);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
         /* ===== TOAST ===== */
         .toast {
             position: fixed;
@@ -451,107 +1022,229 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            font-size: 0.9rem;
         }
+
         .toast.show {
             transform: translateY(0);
             opacity: 1;
         }
+
         .toast i {
             font-size: 1.2rem;
             color: var(--gold);
         }
-        /* ===== FOOTER ===== */
-        .footer {
-            background: var(--dark);
-            color: rgba(255, 255, 255, 0.70);
-            padding: 32px 0 20px;
-            margin-top: 40px;
-            border-radius: 0 0 12px 12px;
-        }
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            font-size: 0.85rem;
-        }
-        .footer-inner a {
-            color: var(--gold);
-        }
+
         /* ===== RESPONSIVE ===== */
         @media (max-width: 1024px) {
-            .sidebar {
-                transform: translateX(-100%);
-                width: 280px;
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
             }
-            .sidebar.open {
-                transform: translateX(0);
+
+            .hero-content .tagline {
+                margin: 0 auto 28px;
             }
-            .sidebar-toggle {
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .intro-grid,
+            .history-grid,
+            .install-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
                 display: block;
             }
-            .main-content {
-                margin-left: 0;
-                max-width: 100%;
-                padding: 80px 20px 40px;
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding: 12px 0 4px;
+                gap: 4px;
+                background: var(--white);
+                border-radius: 12px;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
             }
-            .hero h1 {
-                font-size: 1.8rem;
+
+            .nav-links.open {
+                display: flex;
             }
-        }
-        @media (max-width: 600px) {
-            .main-content {
-                padding: 72px 16px 32px;
+
+            .nav-links a {
+                padding: 10px 16px;
+                width: 100%;
+                border-radius: 8px;
             }
-            .card-grid {
+
+            .hero {
+                margin-top: 72px;
+                padding: 40px 0 56px;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .intro-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .modules-grid {
                 grid-template-columns: 1fr;
             }
-            .resource-grid {
+
+            .downloads-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .r-resources-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-grid {
                 grid-template-columns: 1fr;
             }
-            .hero h1 {
+
+            .hero-card {
+                padding: 24px 16px;
+            }
+
+            .install-steps {
+                padding: 20px;
+            }
+
+            .install-cta {
+                padding: 24px 20px;
+            }
+
+            .history-image {
+                padding: 20px;
+            }
+
+            .stat-card .number {
                 font-size: 1.4rem;
             }
-            .section-title {
-                font-size: 1.3rem;
+        }
+
+        @media (max-width: 480px) {
+            .downloads-grid {
+                grid-template-columns: 1fr;
             }
-            .code-block {
-                font-size: 0.75rem;
-                padding: 12px 14px;
+
+            .r-resources-grid {
+                grid-template-columns: 1fr;
             }
-            .sidebar {
+
+            .intro-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions .btn {
                 width: 100%;
-                max-width: 320px;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .logo-text {
+                font-size: 0.95rem;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .contact-form {
+                padding: 20px;
             }
         }
-        /* ===== UTILITY ===== */
-        .mt-8 {
-            margin-top: 8px;
-        }
-        .mt-16 {
-            margin-top: 16px;
-        }
-        .gap-8 {
-            gap: 8px;
-        }
-        .flex-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .text-muted {
-            color: #6a7a8a;
-        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
         .fade-up {
             opacity: 0;
-            transform: translateY(24px);
+            transform: translateY(30px);
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
+
         .fade-up.visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        .stagger>* {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .stagger.visible>*:nth-child(1) {
+            transition-delay: 0.05s;
+        }
+        .stagger.visible>*:nth-child(2) {
+            transition-delay: 0.10s;
+        }
+        .stagger.visible>*:nth-child(3) {
+            transition-delay: 0.15s;
+        }
+        .stagger.visible>*:nth-child(4) {
+            transition-delay: 0.20s;
+        }
+        .stagger.visible>*:nth-child(5) {
+            transition-delay: 0.25s;
+        }
+        .stagger.visible>*:nth-child(6) {
+            transition-delay: 0.30s;
+        }
+        .stagger.visible>*:nth-child(7) {
+            transition-delay: 0.35s;
+        }
+        .stagger.visible>*:nth-child(8) {
+            transition-delay: 0.40s;
+        }
+
+        .stagger.visible>* {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ACTIVE NAV HIGHLIGHT ===== */
+        .nav-links a.active-section {
+            background: linear-gradient(135deg, #FFD700, #F39C12);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.30);
         }
     </style>
 </head>
@@ -560,675 +1253,521 @@
     <!-- ===== TOAST ===== -->
     <div class="toast" id="toast">
         <i class="fas fa-check-circle"></i>
-        <span id="toastMsg">Copied!</span>
+        <span id="toastMessage">Action completed</span>
     </div>
 
-    <!-- ===== SIDEBAR TOGGLE (mobile) ===== -->
-    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
-        <i class="fas fa-bars"></i>
-    </button>
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <div class="logo-area">
+                <div class="logo-icon">NG</div>
+                <div class="logo-text">
+                    NGAN
+                    <span>Next Generation Agricultural Network</span>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active-section">Home</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#history">History of GIS</a></li>
+                <li><a href="#qgis">QGIS</a></li>
+                <li><a href="#installation">Installation</a></li>
+                <li><a href="#modules">Modules</a></li>
+                <li><a href="#downloads">Downloads</a></li>
+                <li><a href="#r-resources">R Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
 
-    <!-- ===== SIDEBAR ===== -->
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-brand">
-            <div class="logo-icon">NG</div>
-            <div class="brand-text">
-                NGAN
-                <span>R for Agricultural Data Analysis</span>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-map-marked-alt"></i> GIS Training Resource Centre</span>
+                <h1>
+                    Next Generation<br />
+                    <span class="gold-gradient-text">Agricultural Network</span>
+                </h1>
+                <p class="subtitle">Empowering Communities through Geospatial Technologies</p>
+                <p class="tagline">
+                    Learn GIS using free open-source software. Access training manuals, modules, and resources to build your geospatial skills.
+                </p>
+                <div class="hero-actions">
+                    <a href="#downloads" class="btn btn-primary"><i class="fas fa-download"></i> Download Manual</a>
+                    <a href="#downloads" class="btn btn-outline"><i class="fas fa-file-pdf"></i> Open PDF</a>
+                    <a href="#downloads" class="btn btn-white"><i class="fas fa-images"></i> View Images</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <span class="big-icon">🌍</span>
+                    <h3>GIS Training Resource Centre</h3>
+                    <p>Free &amp; open-source geospatial learning</p>
+                    <div class="stats">
+                        <div><span>7</span><br /><small>Modules</small></div>
+                        <div><span>100+</span><br /><small>Resources</small></div>
+                        <div><span>Free</span><br /><small>Access</small></div>
+                    </div>
+                </div>
             </div>
         </div>
-        <nav>
-            <ul class="sidebar-nav">
-                <li class="nav-label">Course</li>
-                <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
-                <li><a href="#lesson1"><i class="fas fa-cog"></i> Lesson 1: Setup</a></li>
-                <li><a href="#eda"><i class="fas fa-chart-bar"></i> EDA</a></li>
-                <li><a href="#regression"><i class="fas fa-chart-line"></i> Regression</a></li>
-                <li><a href="#tests"><i class="fas fa-flask"></i> t‑tests &amp; ANOVA</a></li>
-                <li><a href="#model-choice"><i class="fas fa-project-diagram"></i> Model Choice</a></li>
-                <li><a href="#intervention"><i class="fas fa-leaf"></i> Intervention Studies</a></li>
-                <li><a href="#study-types"><i class="fas fa-book-open"></i> Study Types</a></li>
-                <li><a href="#sql"><i class="fas fa-database"></i> SQL Cheat Sheet</a></li>
-                <li class="nav-label">Resources</li>
-                <li><a href="#modules"><i class="fas fa-graduation-cap"></i> Modules</a></li>
-                <li><a href="#r-resources"><i class="fab fa-r-project"></i> R Scripts &amp; Book</a></li>
-                <li><a href="#folder"><i class="fas fa-folder"></i> All Files</a></li>
-            </ul>
-        </nav>
-    </aside>
+    </section>
 
-    <!-- ===== MAIN CONTENT ===== -->
-    <div class="main-content" id="mainContent">
-
-        <!-- ===== HOME / HERO ===== -->
-        <section id="home" class="hero">
-            <span class="badge"><i class="fas fa-map-marked-alt"></i> Next Generation Agricultural Network</span>
-            <h1>R for <span class="gold-gradient-text">Agricultural Data Analysis</span></h1>
-            <p class="subtitle">Complete syllabus: R installation, EDA, regression, hypothesis testing, model selection, intervention studies, and study types in agricultural research.</p>
-            <div class="flex-wrap mt-8">
-                <a href="#lesson1" class="btn btn-primary"><i class="fas fa-play"></i> Get Started</a>
-                <a href="#modules" class="btn btn-outline"><i class="fas fa-download"></i> Modules</a>
-                <a href="#r-resources" class="btn btn-outline"><i class="fab fa-r-project"></i> R Resources</a>
+    <!-- ===== INTRODUCTION ===== -->
+    <section id="introduction">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label"><i class="fas fa-info-circle"></i> Introduction</span>
+                <h2 class="section-title">What is <span class="gold-gradient-text">GIS?</span></h2>
+                <p class="section-sub">Geographic Information Systems — a framework for gathering, managing, analyzing, and visualizing spatial data.</p>
             </div>
-        </section>
-
-        <!-- ===== LESSON 1: R INSTALLATION ===== -->
-        <section id="lesson1">
-            <span class="section-label"><i class="fas fa-cog"></i> Lesson 1</span>
-            <h2 class="section-title">R Installation &amp; Setup</h2>
-            <p class="section-sub">Get R and RStudio up and running on your machine.</p>
-
-            <h4>Installing R</h4>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li>Go to <a href="http://www.r-project.org/" target="_blank" style="color:var(--deep-orange);">http://www.r-project.org/</a></li>
-                <li>Under “Getting Started” click “download R”</li>
-                <li>On the left, under 0‑Cloud click <a href="https://cloud.r-project.org/" target="_blank" style="color:var(--deep-orange);">https://cloud.r-project.org/</a></li>
-                <li>Download R for Windows → click “install R for the first time” → Download R 4.1.2 (or latest)</li>
-            </ul>
-
-            <h4 class="mt-16">Installing RStudio (Recommended)</h4>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li>Go to <a href="https://www.rstudio.com/products/rstudio/download/" target="_blank" style="color:var(--deep-orange);">https://www.rstudio.com/</a></li>
-                <li>Click “download” → scroll to “All Installers” and click RStudio‑2021.09.2‑382.exe (or latest)</li>
-                <li>Run the installer (accept all defaults)</li>
-            </ul>
-            <p class="text-muted mt-8"><i class="fas fa-info-circle"></i> RStudio provides a user‑friendly interface with 4 main panes: Source Editor, Console, Environment/History, and Files/Plots/Packages/Help.</p>
-
-            <h4 class="mt-16">Your First R Session</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>rm(list = ls())                 # Clear environment
-                setwd("C:/Users/YourName/Desktop")   # Set working directory
-
-                # Simple calculations
-                2 + 3          # Addition
-                5 * 4          # Multiplication
-                10 / 2         # Division
-                sqrt(25)       # Square root
-
-                # Create variables
-                x <- 10        # Assign value 10 to x
-                y <- 5         # Assign value 5 to y
-                x + y          # Add variables
-
-                # Check variable type
-                class(x)       # Shows "numeric"
-
-                # Remove variables
-                rm(x)          # Removes x from memory</code>
-            </div>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
-
-        <!-- ===== EDA ===== -->
-        <section id="eda">
-            <span class="section-label"><i class="fas fa-chart-bar"></i> Chapter One</span>
-            <h2 class="section-title">Exploratory Data Analysis</h2>
-            <p class="section-sub">EDA is the process of investigating and summarizing a dataset to understand its main characteristics before formal modeling.</p>
-
-            <h4>Objectives of EDA</h4>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li><strong>Summarize data</strong> – mean, median, standard deviation, min, max.</li>
-                <li><strong>Visualize data</strong> – histograms, boxplots, scatterplots.</li>
-                <li><strong>Detect outliers</strong> – identify unusual or incorrect values.</li>
-                <li><strong>Understand relationships</strong> – correlations or associations.</li>
-                <li><strong>Check assumptions</strong> – normality, equal variance.</li>
-            </ul>
-
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>Type</th><th>Example</th></tr></thead>
-                    <tbody>
-                        <tr><td>Summary statistics</td><td>mean, median, standard deviation, range, quantiles</td></tr>
-                        <tr><td>Distribution plots</td><td>histogram, density plot, violin plot</td></tr>
-                        <tr><td>Outlier detection</td><td>boxplot, z‑scores</td></tr>
-                        <tr><td>Relationships</td><td>scatterplots, correlation matrix, pair plots</td></tr>
-                        <tr><td>Categorical data</td><td>bar charts, frequency tables, cross‑tabulations</td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <h4>Example in R</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code># Sample dataset
-                data <- data.frame(
-                  Yield = c(5,6,7,8,9,10,11,12),
-                  Fertilizer = c("A","A","B","B","C","C","A","B")
-                )
-
-                # Summary statistics
-                summary(data$Yield)
-
-                # Histogram
-                hist(data$Yield, main="Histogram of Yield", xlab="Yield")
-
-                # Boxplot by Fertilizer
-                boxplot(Yield ~ Fertilizer, data=data, main="Yield by Fertilizer")</code>
-            </div>
-
-            <h4>Installing Packages</h4>
-            <p>Packages are collections of functions. Two steps:</p>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li><strong>Install</strong> (once): <code>install.packages("package_name")</code></li>
-                <li><strong>Load</strong> (each session): <code>library(package_name)</code></li>
-            </ul>
-            <p><strong>Typical Data Analysis Workflow in R:</strong></p>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li>Import data → <code>readr</code>, <code>readxl</code></li>
-                <li>Clean data → <code>dplyr</code>, <code>tidyr</code></li>
-                <li>Explore data → <code>skimr</code>, <code>psych</code></li>
-                <li>Visualize → <code>ggplot2</code></li>
-                <li>Statistical tests → <code>stats</code>, <code>car</code>, <code>agricolae</code></li>
-                <li>Modeling → <code>lm</code>, <code>glm</code>, <code>lme4</code></li>
-                <li>Machine learning → <code>caret</code>, <code>randomForest</code></li>
-                <li>Report results → <code>rmarkdown</code></li>
-            </ul>
-
-            <h4 class="mt-16">Importing CSV Files</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code># Method 1: Base R
-                df <- read.csv("C:/path/to/your/file.csv")
-
-                # Method 2: readr (better for large files)
-                library(readr)
-                df <- read_csv("C:/path/to/your/file.csv")
-
-                # View first few rows
-                head(df)
-
-                # Check structure
-                str(df)
-
-                # Summary statistics
-                summary(df)</code>
-            </div>
-
-            <h4 class="mt-16">Data Cleaning &amp; Preparation</h4>
-            <p><strong>Converting Text to Categories (Factors)</strong> – important for statistical analysis and plotting.</p>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>library(dplyr)
-
-                # Sample data
-                df <- data.frame(
-                  name = c("John", "Mary", "Peter", "Grace", "James"),
-                  rank = c("Professor", "Lecturer", "Professor", "Assistant", "Lecturer"),
-                  discipline = c("Plant Pathology", "Horticulture", "Plant Pathology", "Agronomy", "Horticulture"),
-                  sex = c("Male", "Female", "Male", "Female", "Male"),
-                  salary = c(120000, 80000, 130000, 70000, 85000)
-                )
-
-                # Convert to factors using dplyr
-                df <- df %>%
-                  mutate(
-                    rank = factor(rank),
-                    discipline = factor(discipline),
-                    sex = factor(sex)
-                  )
-
-                # Or without dplyr
-                df$rank <- factor(df$rank)
-                df$discipline <- factor(df$discipline)
-                df$sex <- factor(df$sex)
-
-                str(df)</code>
-            </div>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
-
-        <!-- ===== REGRESSION ===== -->
-        <section id="regression">
-            <span class="section-label"><i class="fas fa-chart-line"></i> Regression</span>
-            <h2 class="section-title">Regression Analysis</h2>
-            <p class="section-sub">Model the relationship between a dependent variable and one or more independent variables.</p>
-
-            <h4>Coefficient of Variation (CV)</h4>
-            <p>CV = (SD / Mean) × 100</p>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>CV (%)</th><th>Interpretation</th></tr></thead>
-                    <tbody>
-                        <tr><td>0–10%</td><td>Very low variability (Excellent precision)</td></tr>
-                        <tr><td>10–20%</td><td>Moderate variability</td></tr>
-                        <tr><td>20–30%</td><td>High variability</td></tr>
-                        <tr><td>&gt;30%</td><td>Very high variability (Poor precision)</td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <h4>Correlation</h4>
-            <p>Pearson’s r ranges from –1 to +1.</p>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>r Value</th><th>Strength</th></tr></thead>
-                    <tbody>
-                        <tr><td>0.7 to 1.0</td><td>Strong</td></tr>
-                        <tr><td>0.4 to 0.6</td><td>Moderate</td></tr>
-                        <tr><td>0.1 to 0.3</td><td>Weak</td></tr>
-                        <tr><td>0</td><td>None</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="text-muted"><i class="fas fa-exclamation-triangle"></i> Correlation ≠ Causation.</p>
-
-            <h4>Example: Disease Severity vs Yield</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>disease <- c(10, 20, 30, 40, 50)
-                yield <- c(5.5, 5.0, 4.6, 4.0, 3.5)
-                data <- data.frame(disease, yield)
-
-                # Calculate Pearson correlation
-                cor(disease, yield)   # -0.999
-
-                # Test significance
-                cor.test(disease, yield)
-
-                # Scatter plot with regression line
-                plot(disease, yield, main = "Disease Severity vs Yield")
-                abline(lm(yield ~ disease), col = "red")</code>
-            </div>
-
-            <h4>Simple Linear Regression</h4>
-            <p>Equation: Y = a + bX</p>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>nitrogen <- c(0, 20, 40, 60, 80)
-                yield <- c(2.0, 2.5, 3.0, 3.5, 4.0)
-                data <- data.frame(nitrogen, yield)
-
-                model <- lm(yield ~ nitrogen, data = data)
-                summary(model)   # Shows intercept, slope, R²
-                anova(model)     # ANOVA table</code>
-            </div>
-
-            <h4>Multiple Linear Regression Example (Salaries Dataset)</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>library(readxl)
-                salaries <- read_excel("salaries.xlsx")
-
-                # Remove unnecessary columns
-                salaries <- salaries[, !names(salaries) %in% c("...1")]
-
-                # Convert columns to numeric (remove commas)
-                salaries$yrs.since.phd <- as.numeric(gsub(",", "", salaries$yrs.since.phd))
-                salaries$yrs.service <- as.numeric(gsub(",", "", salaries$yrs.service))
-                salaries$salary <- as.numeric(gsub(",", "", salaries$salary))
-
-                # Fit multiple linear regression
-                model <- lm(salary ~ rank + discipline + sex + yrs.since.phd + yrs.service, data = salaries)
-                summary(model)
-
-                # Predict for a new staff member
-                new_staff <- data.frame(
-                  rank = "AssocProf",
-                  discipline = "B",
-                  sex = "Female",
-                  yrs.since.phd = 10,
-                  yrs.service = 8
-                )
-                predict(model, new_staff)</code>
-            </div>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
-
-        <!-- ===== T-TESTS & ANOVA ===== -->
-        <section id="tests">
-            <span class="section-label"><i class="fas fa-flask"></i> Hypothesis Tests</span>
-            <h2 class="section-title">t‑tests &amp; ANOVA</h2>
-
-            <h4>Homogeneity of Variance (Levene’s Test)</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>library(car)
-
-                Fertilizer <- rep(c("Low","High"), each = 4)
-                Variety <- rep(c("V1","V2"), times = 2, each = 2)
-                Yield <- c(5,6,7,8,9,10,11,12)
-                data <- data.frame(Fertilizer, Variety, Yield)
-
-                leveneTest(Yield ~ Fertilizer * Variety, data = data)</code>
-            </div>
-
-            <h4>Z‑Test</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>heights <- c(162, 167, 164, 170, 166, 163, 168, 165, 164, 169)
-                mu0 <- 165
-                sigma <- 5
-                n <- length(heights)
-                xbar <- mean(heights)
-                Z <- (xbar - mu0) / (sigma / sqrt(n))
-                p_value <- 2 * (1 - pnorm(abs(Z)))
-                cat("Z =", Z, "\np-value =", p_value)</code>
-            </div>
-
-            <h4>One‑Sample t‑Test</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>yield <- c(5.4, 4.8, 5.6, 5.1, 4.9, 5.3, 5.0, 4.7, 5.5, 5.2)
-                t.test(yield, mu = 5.0)</code>
-            </div>
-
-            <h4>Independent Samples t‑Test</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>resistant <- c(2.1, 1.8, 2.4, 2.0, 1.9, 2.3, 2.2, 1.7)
-                susceptible <- c(4.5, 4.8, 5.0, 4.6, 4.9, 5.2, 4.7, 5.1)
-
-                # Equal variances assumed
-                t.test(resistant, susceptible, var.equal = TRUE)
-
-                # Welch (unequal variances) – default
-                t.test(resistant, susceptible)
-
-                # One‑tailed test (resistant < susceptible)
-                t.test(resistant, susceptible, var.equal = TRUE, alternative = "less")</code>
-            </div>
-
-            <h4>Paired t‑Test</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>before <- c(4.8, 5.1, 4.5, 5.0, 4.7, 5.2, 4.9, 5.3)
-                after <- c(2.9, 3.0, 2.7, 3.2, 2.8, 3.1, 2.6, 3.3)
-                t.test(before, after, paired = TRUE)</code>
-            </div>
-
-            <h4>One‑Way ANOVA (CRD)</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code># Data: 3 fertilizers (A, B, C) with 4 replications each
-                yield <- c(5,6,5,4, 7,8,9,6, 6,5,7,6)
-                fert <- rep(c("A","B","C"), each = 4)
-                data <- data.frame(fert, yield)
-                model <- aov(yield ~ fert, data = data)
-                summary(model)</code>
-            </div>
-
-            <h4>Factorial Design (2×2)</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>Fertilizer <- rep(c("Low","High"), each = 4)
-                Variety <- rep(c("V1","V2"), times = 2, each = 2)
-                Yield <- c(5,6,7,8,9,10,11,12)
-                data <- data.frame(Fertilizer, Variety, Yield)
-                data$Fertilizer <- factor(data$Fertilizer)
-                data$Variety <- factor(data$Variety)
-
-                model <- aov(Yield ~ Fertilizer * Variety, data = data)
-                summary(model)</code>
-            </div>
-
-            <h4>Split‑Plot Design</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>library(agricolae)
-
-                Rep <- rep(c(1,2), each = 6)
-                Irrigation <- rep(c("Low","Low","Low","High","High","High"), 2)
-                Fertilizer <- rep(c("A","B","C"), 4)
-                Yield <- c(5,6,5,7,8,7,6,5,6,8,9,8)
-                data <- data.frame(Rep, Irrigation, Fertilizer, Yield)
-                data$Rep <- factor(data$Rep)
-                data$Irrigation <- factor(data$Irrigation)
-                data$Fertilizer <- factor(data$Fertilizer)
-
-                model <- aov(Yield ~ Irrigation + Error(Rep/Irrigation) + Fertilizer + Irrigation:Fertilizer, data = data)
-                summary(model)</code>
-            </div>
-
-            <h4>Advanced Topics</h4>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li>Principal Component Analysis (PCA) – dimensionality reduction</li>
-                <li>Logistic Regression – binary outcome</li>
-                <li>Probit Regression – similar to logistic</li>
-                <li>Tobit Regression – censored data</li>
-                <li>Shannon Diversity Index – ecological diversity</li>
-                <li>Chi‑Square Test – categorical association</li>
-                <li>Post‑Hoc Analysis – after ANOVA (e.g., Tukey HSD)</li>
-            </ul>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
-
-        <!-- ===== MODEL CHOICE ===== -->
-        <section id="model-choice">
-            <span class="section-label"><i class="fas fa-project-diagram"></i> Chapter Two</span>
-            <h2 class="section-title">Choice of Model</h2>
-            <p class="section-sub">Selecting the appropriate statistical model depends on the nature of the dependent variable and the research question.</p>
-
-            <h4>Components of a Dataset</h4>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li><strong>Dependent variable (Y)</strong> – outcome of interest</li>
-                <li><strong>Independent variables (X)</strong> – predictors</li>
-            </ul>
-
-            <h4>Examples</h4>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li>Logistic Regression: binary outcome (e.g., disease presence/absence)</li>
-                <li>Multinomial Logistic Regression: categorical outcome with &gt;2 levels</li>
-                <li>Log‑linear Model: for count data</li>
-            </ul>
-
-            <h4>Odds Ratio (OR)</h4>
-            <p>OR is a measure of association between an exposure and an outcome. In logistic regression, the exponentiated coefficient gives the odds ratio.</p>
-
-            <h4>Multinomial Logistic Regression</h4>
-            <div class="code-block">
-                <span class="lang-tag">R</span>
-                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-                <code>library(nnet)
-                model <- multinom(category ~ predictor1 + predictor2, data = df)
-                summary(model)</code>
-            </div>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
-
-        <!-- ===== INTERVENTION STUDIES ===== -->
-        <section id="intervention">
-            <span class="section-label"><i class="fas fa-leaf"></i> Chapter Three</span>
-            <h2 class="section-title">Intervention Studies in Agricultural Research</h2>
-            <p class="section-sub">Intervention studies involve deliberately applying a treatment (e.g., new fertilizer, pesticide, crop variety) to measure its effect.</p>
-
-            <h4>Types of Intervention Studies</h4>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li><strong>Randomized Controlled Trials (RCT)</strong> – Gold standard, random allocation.</li>
-                <li><strong>Quasi‑Experimental Design</strong> – No random allocation, uses comparison groups.</li>
-                <li><strong>Before‑After Studies</strong> – Compare outcomes before and after intervention.</li>
-            </ul>
-            <p class="text-muted"><i class="fas fa-info-circle"></i> Key considerations: control groups, replication, randomization, and blinding.</p>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
-
-        <!-- ===== STUDY TYPES ===== -->
-        <section id="study-types">
-            <span class="section-label"><i class="fas fa-book-open"></i> Chapter Four</span>
-            <h2 class="section-title">Study Types in Agricultural Research</h2>
-
-            <h4>Relationship Between State of Knowledge, Research Question &amp; Study Type</h4>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li>When little is known: Descriptive studies, case studies, cross‑sectional surveys.</li>
-                <li>When factors are suspected: Case‑control studies, cohort studies.</li>
-                <li>When causation needs testing: Experimental designs (RCT, RCBD).</li>
-                <li>When testing interventions: Quasi‑experimental, RCT.</li>
-            </ul>
-
-            <h4>Overview of Study Types</h4>
-            <p><strong>Non‑Intervention Studies</strong></p>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li><strong>Descriptive:</strong> Characterize a population (e.g., farmer surveys).</li>
-                <li><strong>Cross‑Sectional:</strong> Data collected at a single point in time.</li>
-                <li><strong>Case‑Control:</strong> Retrospective, compare cases (e.g., diseased) to controls.</li>
-                <li><strong>Cohort:</strong> Prospective, follow groups over time.</li>
-            </ul>
-
-            <h4>Triangulation in Agriculture</h4>
-            <p>Using multiple methods (e.g., surveys, field experiments, remote sensing) to cross‑validate findings.</p>
-
-            <h4>Confounding Variables</h4>
-            <p>Variables that distort the true relationship between exposure and outcome. Techniques like stratification, matching, or multivariate models can control for confounding.</p>
-
-            <h4>Model Selection Techniques</h4>
-            <ul style="padding-left:24px; color:#3a4a5a;">
-                <li><strong>Forward Selection</strong> – start with no variables, add predictors that improve model fit.</li>
-                <li><strong>Backward Elimination</strong> – start with all variables, remove least significant.</li>
-            </ul>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
-
-        <!-- ===== SQL CHEAT SHEET ===== -->
-        <section id="sql">
-            <span class="section-label"><i class="fas fa-database"></i> Chapter Five</span>
-            <h2 class="section-title">SQL Cheat Sheet</h2>
-            <p class="section-sub">Quick reference for common SQL commands used in agricultural data management.</p>
-
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>Command</th><th>Description</th><th>Example</th></tr></thead>
-                    <tbody>
-                        <tr><td>SELECT</td><td>Retrieve data</td><td><code>SELECT * FROM crops;</code></td></tr>
-                        <tr><td>WHERE</td><td>Filter rows</td><td><code>SELECT * FROM farms WHERE district = 'Nakuru';</code></td></tr>
-                        <tr><td>JOIN</td><td>Combine tables</td><td><code>SELECT * FROM yields JOIN fertilizers ON yields.farm_id = fertilizers.farm_id;</code></td></tr>
-                        <tr><td>GROUP BY</td><td>Aggregate data</td><td><code>SELECT district, AVG(yield) FROM crops GROUP BY district;</code></td></tr>
-                        <tr><td>ORDER BY</td><td>Sort results</td><td><code>SELECT * FROM trials ORDER BY yield DESC;</code></td></tr>
-                        <tr><td>INSERT INTO</td><td>Add new rows</td><td><code>INSERT INTO farmers (name, village) VALUES ('Kiprop', 'Kericho');</code></td></tr>
-                        <tr><td>UPDATE</td><td>Modify existing rows</td><td><code>UPDATE trials SET yield = 3.5 WHERE plot_id = 101;</code></td></tr>
-                        <tr><td>DELETE</td><td>Remove rows</td><td><code>DELETE FROM old_data WHERE year &lt; 2010;</code></td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
-
-        <!-- ===== MODULES (Google Drive links) ===== -->
-        <section id="modules">
-            <span class="section-label"><i class="fas fa-graduation-cap"></i> Course Modules</span>
-            <h2 class="section-title">Training Modules</h2>
-            <p class="section-sub">Click each module to access the full handout on Google Drive.</p>
-
-            <div class="resource-grid">
-                <div class="resource-item">
-                    <span class="res-title">📘 Module 1 – Introduction to GIS 2026</span>
-                    <span class="res-type">Handout</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1E1NX4G8Aecr3irsxZ7i-UccrUgwv9-Xc/view?usp=drive_link" target="_blank">Open Module 1 →</a></div>
+            <div class="intro-grid">
+                <div class="intro-text fade-up">
+                    <p>
+                        A <span class="highlight">Geographic Information System (GIS)</span> is a framework for gathering, managing, analyzing, and visualizing spatial data. Rooted in the science of geography, GIS integrates multiple types of information into digital maps and 3D scenes, allowing users to understand patterns, relationships, and trends that support informed decision-making.
+                    </p>
+                    <p>
+                        GIS enables us to digitally represent the real world by linking information to physical locations. Through specialized hardware and software, spatial data can be stored, organized, managed, analyzed, and displayed effectively. Today, GIS is widely used in <strong>agriculture, disaster management, urban planning, environmental conservation, health, transportation</strong>, and many other sectors.
+                    </p>
+                    <p>
+                        Although several GIS platforms exist, <strong>Esri</strong> software has historically dominated the commercial GIS market, while <strong>QGIS</strong> has become one of the world's leading open-source alternatives.
+                    </p>
                 </div>
-                <div class="resource-item">
-                    <span class="res-title">📊 Module 2 – Basic Data Processing &amp; Visualization</span>
-                    <span class="res-type">Handout</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1CIul7PehPSODxhH0MWRYDpk9qRcuxrkz/view?usp=sharing" target="_blank">Open Module 2 →</a></div>
-                </div>
-                <div class="resource-item">
-                    <span class="res-title">🗺️ Module 3 – Georeferencing</span>
-                    <span class="res-type">Handout</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1rqg3YkTKHkKmFaTU-AsHxV8NQC7xA8fC/view?usp=drive_link" target="_blank">Open Module 3 →</a></div>
-                </div>
-                <div class="resource-item">
-                    <span class="res-title">✏️ Module 4 – Data Editing</span>
-                    <span class="res-type">Handout</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1tY9wEUn__TJpxAdFxHiW1Dkm9VX8YdDG/view?usp=drive_link" target="_blank">Open Module 4 →</a></div>
-                </div>
-                <div class="resource-item">
-                    <span class="res-title">⚙️ Module 5 – Geoprocessing</span>
-                    <span class="res-type">Handout</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1ICxwP6M3QAhpc9S5TpXv1KRz5O3T-1uJ/view?usp=drive_link" target="_blank">Open Module 5 →</a></div>
-                </div>
-                <div class="resource-item">
-                    <span class="res-title">📋 Module 6 – Capstone Project</span>
-                    <span class="res-type">Handout</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1o0SHWflNjmplESDwF9KMgeIjaLth_zTN/view?usp=drive_link" target="_blank">Open Module 6 →</a></div>
-                </div>
-                <div class="resource-item">
-                    <span class="res-title">🌍 Module 7 – Open Street Maps</span>
-                    <span class="res-type">Handout</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1hN7S0rVccdTynTbPXvWVNCfR9nhFOeih/view?usp=drive_link" target="_blank">Open Module 7 →</a></div>
+                <div class="intro-stats stagger">
+                    <div class="stat-card">
+                        <span class="number">7+</span>
+                        <span class="label">Training Modules</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="number">100%</span>
+                        <span class="label">Open Source</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="number">1854</span>
+                        <span class="label">First Spatial Analysis</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="number">2002</span>
+                        <span class="label">QGIS Project Started</span>
+                    </div>
                 </div>
             </div>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
+        </div>
+    </section>
 
-        <!-- ===== R RESOURCES (R scripts, book, HTML analysis) ===== -->
-        <section id="r-resources">
-            <span class="section-label"><i class="fab fa-r-project"></i> R Resources</span>
-            <h2 class="section-title">R Scripts &amp; Book</h2>
-            <p class="section-sub">Download R scripts, the R book, and the HTML analysis report.</p>
-
-            <div class="resource-grid">
-                <div class="resource-item">
-                    <span class="res-title">📄 R Script – Core Analysis</span>
-                    <span class="res-type">.R</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1l9UOeKR-vA_5WMiQytCjtarMdZgiv0TN/view?usp=drive_link" target="_blank">Download Script →</a></div>
+    <!-- ===== HISTORY ===== -->
+    <section class="history-section" id="history">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label"><i class="fas fa-history"></i> History</span>
+                <h2 class="section-title">History of <span class="gold-gradient-text">GIS</span></h2>
+                <p class="section-sub">London, 1854 — The story that started it all.</p>
+            </div>
+            <div class="history-grid">
+                <div class="history-image fade-up">
+                    <span class="emoji-big">🧪</span>
+                    <h4>Dr. John Snow's Cholera Investigation</h4>
+                    <p>London, 1854</p>
+                    <div style="margin-top:12px; background:#f8f3ec; padding:16px; border-radius:10px; text-align:left; font-size:0.9rem;">
+                        <i class="fas fa-map-pin" style="color:var(--deep-orange);"></i>
+                        <span style="font-weight:600;">Broad Street pump</span> — By mapping cholera deaths and their proximity to the water pump, Dr. Snow identified the contaminated source, laying the conceptual foundation for modern GIS and spatial epidemiology.
+                    </div>
                 </div>
-                <div class="resource-item">
-                    <span class="res-title">📄 R Script – Visualization</span>
-                    <span class="res-type">.R</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1RXFy_BeCUnFeOTRy8F2Nu20O3yOm5JnH/view?usp=drive_link" target="_blank">Download Script →</a></div>
-                </div>
-                <div class="resource-item">
-                    <span class="res-title">📄 R Script – Data Frame from Vectors</span>
-                    <span class="res-type">.R</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/15xI1IAF0Ku1oKNAti0hw1Aekk9140QvY/view?usp=drive_link" target="_blank">Download Script →</a></div>
-                </div>
-                <div class="resource-item">
-                    <span class="res-title">📘 R Book</span>
-                    <span class="res-type">PDF</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1PUDpIrtms3e8Ny0h2N2KQrH-GoGiWs0j/view?usp=drive_link" target="_blank">Open Book →</a></div>
-                </div>
-                <div class="resource-item">
-                    <span class="res-title">🌐 R Analysis Report</span>
-                    <span class="res-type">HTML</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1_jm6dfxP1-7G6mS6EYqRMpNksI-QY-Y7/view?usp=drive_link" target="_blank">View Report →</a></div>
-                </div>
-                <div class="resource-item">
-                    <span class="res-title">🖼️ History of QGIS – Photo</span>
-                    <span class="res-type">Image</span>
-                    <div class="res-link"><a href="https://drive.google.com/file/d/1_jm6dfxP1-7G6mS6EYqRMpNksI-QY-Y7/view?usp=drive_link" target="_blank">View Image →</a></div>
+                <div class="history-text fade-up">
+                    <p>
+                        Dr. John Snow's cholera investigation in London is regarded as one of the earliest demonstrations of spatial analysis. By mapping cholera deaths and their proximity to the Broad Street water pump, he identified the contaminated water source responsible for the outbreak.
+                    </p>
+                    <div class="story-quote">
+                        <i class="fas fa-quote-left"></i>
+                        <em>His work laid the conceptual foundation for modern Geographic Information Systems (GIS) and spatial epidemiology.</em>
+                    </div>
+                    <p>
+                        This pioneering use of maps to analyze disease patterns revolutionized public health and demonstrated the power of spatial thinking — a legacy that continues to shape the field of GIS today.
+                    </p>
                 </div>
             </div>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
+        </div>
+    </section>
 
-        <!-- ===== FOLDER ===== -->
-        <section id="folder">
-            <span class="section-label"><i class="fas fa-folder"></i> All Files</span>
-            <h2 class="section-title">Complete Resource Folder</h2>
-            <p class="section-sub">Access all training materials, datasets, and scripts in one place.</p>
-            <div class="card" style="max-width:500px;">
-                <span class="icon-lg">📁</span>
-                <h4>NGAN GIS &amp; R Resources</h4>
-                <p>Full folder with all modules, scripts, datasets, and reference materials.</p>
-                <div class="actions">
-                    <a href="https://drive.google.com/drive/folders/1Sv7J3GxCioHzOtGsuuGaDdMFqCkqbTJX?usp=drive_link" target="_blank" class="btn btn-primary"><i class="fas fa-folder-open"></i> Open Folder</a>
+    <!-- ===== QGIS FACTS ===== -->
+    <section id="qgis">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-label"><i class="fas fa-globe"></i> QGIS</span>
+                <h2 class="section-title">Quick Facts About <span class="gold-gradient-text">QGIS</span></h2>
+                <p class="section-sub">Quantum GIS — the leading free and open-source desktop Geographic Information System.</p>
+            </div>
+            <div class="facts-grid stagger">
+                <div class="fact-item">
+                    <span class="icon"><i class="fas fa-code-branch"></i></span>
+                    <p><strong>2002</strong> — Project began in May 2002, became a SourceForge project in June 2002.</p>
+                </div>
+                <div class="fact-item">
+                    <span class="icon"><i class="fas fa-gem"></i></span>
+                    <p><strong>Free &amp; Open Source</strong> — Developed to provide affordable GIS software accessible to everyone.</p>
+                </div>
+                <div class="fact-item">
+                    <span class="icon"><i class="fas fa-layer-group"></i></span>
+                    <p>Supports both <strong>raster</strong> and <strong>vector</strong> datasets.</p>
+                </div>
+                <div class="fact-item">
+                    <span class="icon"><i class="fab fa-windows"></i></span>
+                    <p>Runs on <strong>Windows, Linux, and macOS</strong>.</p>
+                </div>
+                <div class="fact-item">
+                    <span class="icon"><i class="fas fa-cubes"></i></span>
+                    <p>Built using the <strong>Qt framework</strong> and C++.</p>
+                </div>
+                <div class="fact-item">
+                    <span class="icon"><i class="fas fa-puzzle-piece"></i></span>
+                    <p>Rich <strong>plugin ecosystem</strong> that extends its capabilities.</p>
+                </div>
+                <div class="fact-item">
+                    <span class="icon"><i class="fas fa-book"></i></span>
+                    <p>Comprehensive <strong>documentation, tutorials, and training resources</strong> freely available online.</p>
+                </div>
+                <div class="fact-item">
+                    <span class="icon"><i class="fas fa-users"></i></span>
+                    <p>Active global <strong>community</strong> of developers and users.</p>
                 </div>
             </div>
-            <p><a href="#top" style="color:var(--deep-orange);"><i class="fas fa-arrow-up"></i> Back to top</a></p>
-        </section>
+        </div>
+    </section>
 
-        <!-- ===== FOOTER ===== -->
-        <footer class="footer">
-            <div class="footer-inner">
-                <span>© 2026 <strong>Next Generation Agricultural Network</strong> — R for Agricultural Data Analysis</span>
-                <span>Built with <i class="fas fa-heart" style="color:#E67E22;"></i> for open learning</span>
+    <!-- ===== INSTALLATION ===== -->
+    <section class="install-section" id="installation">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label"><i class="fas fa-download"></i> Installation</span>
+                <h2 class="section-title">Installing <span class="gold-gradient-text">QGIS</span></h2>
+                <p class="section-sub">Get started with QGIS in a few simple steps.</p>
             </div>
-        </footer>
+            <div class="install-grid">
+                <div class="install-steps fade-up">
+                    <h4><i class="fas fa-list-check" style="color:var(--deep-orange);"></i> Installation Steps</h4>
+                    <ol>
+                        <li>Download the latest version from <a href="https://qgis.org" target="_blank" style="color:var(--deep-orange);font-weight:600;">qgis.org</a></li>
+                        <li>Open the downloaded installer</li>
+                        <li>Run as Administrator (click Yes if prompted)</li>
+                        <li>Click <strong>Next</strong> on the welcome screen</li>
+                        <li>Accept the License Agreement</li>
+                        <li>Choose the installation location</li>
+                        <li>Click <strong>Install</strong></li>
+                        <li>Wait for installation to complete</li>
+                        <li>Click <strong>Finish</strong></li>
+                        <li>Launch QGIS from the Start Menu or Desktop shortcut</li>
+                    </ol>
+                </div>
+                <div class="install-cta fade-up">
+                    <i class="fas fa-download" style="font-size:2.5rem; margin-bottom:8px; display:block;"></i>
+                    <h3>Download QGIS</h3>
+                    <p>Get the latest stable version for your operating system.</p>
+                    <a href="https://qgis.org" target="_blank" class="btn">
+                        <i class="fas fa-external-link-alt"></i> Visit qgis.org
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    </div><!-- /main-content -->
+    <!-- ===== MODULES (QGIS) ===== -->
+    <section id="modules">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-label"><i class="fas fa-graduation-cap"></i> Training</span>
+                <h2 class="section-title">Training <span class="gold-gradient-text">Modules</span></h2>
+                <p class="section-sub">Seven comprehensive modules to build your GIS skills from the ground up.</p>
+            </div>
+            <div class="modules-grid stagger">
+                <!-- Module 1 -->
+                <div class="module-card">
+                    <span class="mod-number">Module 1</span>
+                    <h4>Creating Maps</h4>
+                    <p>Importing GIS data, symbology, labeling, and print layout.</p>
+                    <div class="topics"><span>Data Import</span><span>Symbology</span><span>Labeling</span><span>Layout</span></div>
+                    <a href="https://drive.google.com/file/d/1E1NX4G8Aecr3irsxZ7i-UccrUgwv9-Xc/view?usp=drive_link" target="_blank" class="module-link"><i class="fas fa-file-pdf"></i> View Handout</a>
+                </div>
+                <!-- Module 2 -->
+                <div class="module-card">
+                    <span class="mod-number">Module 2</span>
+                    <h4>Data Management &amp; Visualization</h4>
+                    <p>Joining datasets, population density, choropleth mapping, and professional map design.</p>
+                    <div class="topics"><span>Joins</span><span>Choropleth</span><span>Design</span><span>Export</span></div>
+                    <a href="https://drive.google.com/file/d/1CIul7PehPSODxhH0MWRYDpk9qRcuxrkz/view?usp=sharing" target="_blank" class="module-link"><i class="fas fa-file-pdf"></i> View Handout</a>
+                </div>
+                <!-- Module 3 -->
+                <div class="module-card">
+                    <span class="mod-number">Module 3</span>
+                    <h4>Georeferencing</h4>
+                    <p>Assigning real-world coordinates, scanned maps, basemaps, and converting PDFs to GIS data.</p>
+                    <div class="topics"><span>Coordinates</span><span>Basemaps</span><span>Plugin</span><span>PDF</span></div>
+                    <a href="https://drive.google.com/file/d/1rqg3YkTKHkKmFaTU-AsHxV8NQC7xA8fC/view?usp=drive_link" target="_blank" class="module-link"><i class="fas fa-file-pdf"></i> View Handout</a>
+                </div>
+                <!-- Module 4 -->
+                <div class="module-card">
+                    <span class="mod-number">Module 4</span>
+                    <h4>Data Editing</h4>
+                    <p>Digitizing vector layers, creating datasets, editing attributes, and polygon creation.</p>
+                    <div class="topics"><span>Digitizing</span><span>Attributes</span><span>Polygons</span><span>Labels</span></div>
+                    <a href="https://drive.google.com/file/d/1tY9wEUn__TJpxAdFxHiW1Dkm9VX8YdDG/view?usp=drive_link" target="_blank" class="module-link"><i class="fas fa-file-pdf"></i> View Handout</a>
+                </div>
+                <!-- Module 5 -->
+                <div class="module-card">
+                    <span class="mod-number">Module 5</span>
+                    <h4>Geoprocessing</h4>
+                    <p>OpenStreetMap, buffering, reprojection, overlay analysis, zonal statistics, and raster/vector processing.</p>
+                    <div class="topics"><span>OSM</span><span>Buffering</span><span>Overlay</span><span>Zonal</span></div>
+                    <a href="https://drive.google.com/file/d/1ICxwP6M3QAhpc9S5TpXv1KRz5O3T-1uJ/view?usp=drive_link" target="_blank" class="module-link"><i class="fas fa-file-pdf"></i> View Handout</a>
+                </div>
+                <!-- Module 6 -->
+                <div class="module-card">
+                    <span class="mod-number">Module 6</span>
+                    <h4>Capstone Project</h4>
+                    <p>Complete an end-to-end GIS project applying all skills learned throughout the course.</p>
+                    <div class="topics"><span>Project</span><span>Applied</span><span>Portfolio</span></div>
+                    <a href="https://drive.google.com/file/d/1o0SHWflNjmplESDwF9KMgeIjaLth_zTN/view?usp=drive_link" target="_blank" class="module-link"><i class="fas fa-file-pdf"></i> View Handout</a>
+                </div>
+                <!-- Module 7 -->
+                <div class="module-card">
+                    <span class="mod-number">Module 7</span>
+                    <h4>Advanced Mapping</h4>
+                    <p>Insets, OpenStreetMap integration, GPS-collected field data, and final map production.</p>
+                    <div class="topics"><span>Insets</span><span>OSM</span><span>GPS</span><span>Production</span></div>
+                    <a href="https://drive.google.com/file/d/1hN7S0rVccdTynTbPXvWVNCfR9nhFOeih/view?usp=drive_link" target="_blank" class="module-link"><i class="fas fa-file-pdf"></i> View Handout</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DOWNLOADS ===== -->
+    <section class="downloads-section" id="downloads">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-label"><i class="fas fa-arrow-down"></i> Resources</span>
+                <h2 class="section-title">Downloads</h2>
+                <p class="section-sub">Access training manuals, posters, and gallery resources.</p>
+            </div>
+            <div class="downloads-grid stagger">
+                <!-- PDF -->
+                <div class="download-card">
+                    <span class="file-icon">📄</span>
+                    <h4>GIS Training Manual</h4>
+                    <span class="file-type">PDF — 2.4 MB</span>
+                    <div class="actions">
+                        <button class="btn-sm primary" onclick="handleDownload('GIS_Training_Manual.pdf', 'PDF Manual')">
+                            <i class="fas fa-file-pdf"></i> Open
+                        </button>
+                        <button class="btn-sm outline" onclick="handleDownload('GIS_Training_Manual.pdf', 'PDF Manual')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <!-- Word -->
+                <div class="download-card">
+                    <span class="file-icon">📝</span>
+                    <h4>GIS Manual (Word)</h4>
+                    <span class="file-type">DOCX — 3.1 MB</span>
+                    <div class="actions">
+                        <button class="btn-sm primary" onclick="handleDownload('GIS_Training_Manual.docx', 'Word Manual')">
+                            <i class="fas fa-file-word"></i> Open
+                        </button>
+                        <button class="btn-sm outline" onclick="handleDownload('GIS_Training_Manual.docx', 'Word Manual')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <!-- Poster -->
+                <div class="download-card">
+                    <span class="file-icon">🖼️</span>
+                    <h4>Training Poster</h4>
+                    <span class="file-type">JPG — 1.8 MB</span>
+                    <div class="actions">
+                        <button class="btn-sm primary" onclick="handleDownload('Training_Poster.jpg', 'Poster')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn-sm outline" onclick="handleDownload('Training_Poster.jpg', 'Poster')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <!-- Gallery -->
+                <div class="download-card">
+                    <span class="file-icon">🗺️</span>
+                    <h4>Maps Gallery</h4>
+                    <span class="file-type">PNG — 4.2 MB</span>
+                    <div class="actions">
+                        <button class="btn-sm primary" onclick="handleDownload('Presentation.png', 'Gallery')">
+                            <i class="fas fa-images"></i> Open Gallery
+                        </button>
+                        <button class="btn-sm outline" onclick="handleDownload('Presentation.png', 'Gallery')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== R RESOURCES ===== -->
+    <section id="r-resources" style="background: #faf8f5; border-bottom: 1px solid #f0ebe4;">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-label"><i class="fab fa-r-project"></i> R Resources</span>
+                <h2 class="section-title">R for <span class="gold-gradient-text">Agricultural Data Analysis</span></h2>
+                <p class="section-sub">Scripts, books, and reports to complement your GIS training.</p>
+            </div>
+            <div class="r-resources-grid stagger">
+                <!-- R Script – Core -->
+                <div class="r-card">
+                    <span class="r-icon">📄</span>
+                    <h4>R Script – Core Analysis</h4>
+                    <span class="r-type">.R</span>
+                    <a href="https://drive.google.com/file/d/1l9UOeKR-vA_5WMiQytCjtarMdZgiv0TN/view?usp=drive_link" target="_blank" class="r-link"><i class="fas fa-download"></i> Download</a>
+                </div>
+                <!-- R Script – Visualization -->
+                <div class="r-card">
+                    <span class="r-icon">📊</span>
+                    <h4>R Script – Visualization</h4>
+                    <span class="r-type">.R</span>
+                    <a href="https://drive.google.com/file/d/1RXFy_BeCUnFeOTRy8F2Nu20O3yOm5JnH/view?usp=drive_link" target="_blank" class="r-link"><i class="fas fa-download"></i> Download</a>
+                </div>
+                <!-- R Script – Data Frames -->
+                <div class="r-card">
+                    <span class="r-icon">📋</span>
+                    <h4>R Script – Data Frames</h4>
+                    <span class="r-type">.R</span>
+                    <a href="https://drive.google.com/file/d/15xI1IAF0Ku1oKNAti0hw1Aekk9140QvY/view?usp=drive_link" target="_blank" class="r-link"><i class="fas fa-download"></i> Download</a>
+                </div>
+                <!-- R Book -->
+                <div class="r-card">
+                    <span class="r-icon">📘</span>
+                    <h4>R Book</h4>
+                    <span class="r-type">PDF</span>
+                    <a href="https://drive.google.com/file/d/1PUDpIrtms3e8Ny0h2N2KQrH-GoGiWs0j/view?usp=drive_link" target="_blank" class="r-link"><i class="fas fa-file-pdf"></i> Open</a>
+                </div>
+                <!-- HTML Report -->
+                <div class="r-card">
+                    <span class="r-icon">🌐</span>
+                    <h4>R Analysis Report</h4>
+                    <span class="r-type">HTML</span>
+                    <a href="https://drive.google.com/file/d/1_jm6dfxP1-7G6mS6EYqRMpNksI-QY-Y7/view?usp=drive_link" target="_blank" class="r-link"><i class="fas fa-globe"></i> View</a>
+                </div>
+                <!-- History of QGIS Image -->
+                <div class="r-card">
+                    <span class="r-icon">🖼️</span>
+                    <h4>History of QGIS – Photo</h4>
+                    <span class="r-type">Image</span>
+                    <a href="https://drive.google.com/file/d/1_jm6dfxP1-7G6mS6EYqRMpNksI-QY-Y7/view?usp=drive_link" target="_blank" class="r-link"><i class="fas fa-image"></i> View</a>
+                </div>
+                <!-- Complete Folder -->
+                <div class="r-card" style="grid-column: span 2;">
+                    <span class="r-icon">📁</span>
+                    <h4>Complete Resource Folder</h4>
+                    <span class="r-type">All files</span>
+                    <a href="https://drive.google.com/drive/folders/1Sv7J3GxCioHzOtGsuuGaDdMFqCkqbTJX?usp=drive_link" target="_blank" class="r-link"><i class="fas fa-folder-open"></i> Open Folder</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-label"><i class="fas fa-envelope"></i> Contact</span>
+                <h2 class="section-title">Get in <span class="gold-gradient-text">Touch</span></h2>
+                <p class="section-sub">Have questions about our training programs or resources? Reach out to us.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-up">
+                    <div class="item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><strong>Location</strong><br />Next Generation Agricultural Network, Nairobi, Kenya</div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-envelope"></i>
+                        <div><strong>Email</strong><br /><a href="mailto:info@ngan.org" style="color:var(--deep-orange);">info@ngan.org</a></div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-phone"></i>
+                        <div><strong>Phone</strong><br />+254 700 123 456</div>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-globe"></i>
+                        <div><strong>Website</strong><br /><a href="#" style="color:var(--deep-orange);">www.ngan.org</a></div>
+                    </div>
+                    <div style="padding:12px 0; font-size:0.9rem; color:#5a6a7a;">
+                        <i class="fas fa-clock" style="color:var(--deep-orange);"></i> Mon–Fri, 8:00 AM – 5:00 PM (EAT)
+                    </div>
+                </div>
+                <div class="contact-form fade-up">
+                    <form id="contactForm" onsubmit="handleContact(event)">
+                        <div class="form-group">
+                            <label for="contactName">Full Name</label>
+                            <input type="text" id="contactName" placeholder="John Mwangi" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" placeholder="john@example.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" placeholder="I'd like to learn more about the GIS training..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>🌾 NGAN</h3>
+                    <p><strong>Next Generation Agricultural Network</strong><br />GIS Training Resource Centre</p>
+                    <p style="margin-top:6px;">Empowering Communities through Geospatial Technologies</p>
+                    <span class="tag"><i class="fas fa-map-marked-alt"></i> Free &amp; Open Source GIS</span>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#introduction">Introduction</a></li>
+                        <li><a href="#history">History of GIS</a></li>
+                        <li><a href="#qgis">QGIS</a></li>
+                        <li><a href="#modules">Modules</a></li>
+                        <li><a href="#downloads">Downloads</a></li>
+                        <li><a href="#r-resources">R Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                    <p style="margin-top:16px; font-size:0.85rem; opacity:0.6;">
+                        <i class="fas fa-envelope"></i> info@ngan.org
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Next Generation Agricultural Network (NGAN). All rights reserved.</span>
+                <span>Built with <i class="fas fa-heart" style="color:#E67E22;"></i> for open geospatial learning</span>
+            </div>
+        </div>
+    </footer>
 
     <!-- ===== JAVASCRIPT ===== -->
     <script>
@@ -1237,69 +1776,92 @@
 
             // ---- TOAST ----
             const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toastMsg');
+            const toastMsg = document.getElementById('toastMessage');
             let toastTimeout = null;
 
-            function showToast(msg) {
+            function showToast(message, icon = 'fas fa-check-circle') {
                 if (toastTimeout) {
                     clearTimeout(toastTimeout);
                     toast.classList.remove('show');
                 }
                 void toast.offsetWidth;
-                toastMsg.textContent = msg;
+                toastMsg.textContent = message;
+                toast.querySelector('i').className = icon;
                 toast.classList.add('show');
                 toastTimeout = setTimeout(() => {
                     toast.classList.remove('show');
                     toastTimeout = null;
-                }, 2500);
+                }, 3000);
             }
 
-            // ---- COPY CODE ----
-            window.copyCode = function(btn) {
-                const block = btn.closest('.code-block');
-                const code = block.querySelector('code');
-                if (!code) return;
-                const text = code.textContent;
-                navigator.clipboard.writeText(text).then(() => {
-                    showToast('✅ Code copied to clipboard!');
-                }).catch(() => {
-                    // fallback
-                    const range = document.createRange();
-                    range.selectNode(code);
-                    window.getSelection().removeAllRanges();
-                    window.getSelection().addRange(range);
-                    document.execCommand('copy');
-                    window.getSelection().removeAllRanges();
-                    showToast('✅ Code copied!');
-                });
+            // ---- DOWNLOAD HANDLER ----
+            window.handleDownload = function(filename, label) {
+                const ext = filename.split('.').pop().toLowerCase();
+                const msg = `📁 ${label} — ${filename}`;
+
+                if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) {
+                    showToast(`🖼️ Opening ${label} (image preview)`, 'fas fa-image');
+                } else if (ext === 'pdf') {
+                    showToast(`📄 Opening ${label} (PDF)`, 'fas fa-file-pdf');
+                } else if (ext === 'docx') {
+                    showToast(`📝 Opening ${label} (Word document)`, 'fas fa-file-word');
+                } else {
+                    showToast(`⬇️ Downloading ${label}...`, 'fas fa-download');
+                }
+                console.log(`[NGAN] ${label} — ${filename}`);
             };
 
-            // ---- SIDEBAR TOGGLE (mobile) ----
-            const sidebar = document.getElementById('sidebar');
-            const toggleBtn = document.getElementById('sidebarToggle');
+            // ---- CONTACT FORM ----
+            window.handleContact = function(e) {
+                e.preventDefault();
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const message = document.getElementById('contactMessage').value.trim();
 
-            toggleBtn.addEventListener('click', function() {
-                sidebar.classList.toggle('open');
-                this.querySelector('i').className = sidebar.classList.contains('open') ?
+                if (!name || !email || !message) {
+                    showToast('Please fill in all fields.', 'fas fa-exclamation-circle');
+                    return;
+                }
+                showToast(`✅ Thank you ${name}! Your message has been sent.`, 'fas fa-check-circle');
+                document.getElementById('contactForm').reset();
+            };
+
+            // ---- MOBILE NAV TOGGLE ----
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            navToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('open');
+                this.querySelector('i').className = navLinks.classList.contains('open') ?
                     'fas fa-times' :
                     'fas fa-bars';
             });
 
-            // Close sidebar on link click (mobile)
-            document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            document.querySelectorAll('.nav-links a').forEach(link => {
                 link.addEventListener('click', () => {
-                    sidebar.classList.remove('open');
-                    toggleBtn.querySelector('i').className = 'fas fa-bars';
+                    navLinks.classList.remove('open');
+                    navToggle.querySelector('i').className = 'fas fa-bars';
                 });
             });
 
-            // ---- ACTIVE NAV HIGHLIGHT ----
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.sidebar-nav a');
+            // ---- SCROLL ANIMATIONS ----
+            const fadeEls = document.querySelectorAll('.fade-up, .stagger');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            fadeEls.forEach(el => observer.observe(el));
 
-            function updateActive() {
+            // ---- NAV ACTIVE SECTION ----
+            const sections = document.querySelectorAll('section[id]');
+            const navAnchors = document.querySelectorAll('.nav-links a');
+
+            function updateActiveNav() {
                 let currentId = '';
-                const scrollPos = window.scrollY + 100;
+                const scrollPos = window.scrollY + 120;
                 sections.forEach(sec => {
                     const top = sec.offsetTop;
                     const height = sec.offsetHeight;
@@ -1307,28 +1869,21 @@
                         currentId = sec.getAttribute('id');
                     }
                 });
-                navLinks.forEach(a => {
-                    a.classList.remove('active');
+                navAnchors.forEach(a => {
+                    a.classList.remove('active-section');
                     if (a.getAttribute('href') === '#' + currentId) {
-                        a.classList.add('active');
+                        a.classList.add('active-section');
                     }
                 });
             }
+            window.addEventListener('scroll', updateActiveNav);
+            window.addEventListener('load', updateActiveNav);
 
-            window.addEventListener('scroll', updateActive);
-            window.addEventListener('load', updateActive);
-
-            // ---- SCROLL ANIMATIONS (fade-up) ----
-            const fadeEls = document.querySelectorAll('.fade-up');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.15 });
-
-            fadeEls.forEach(el => observer.observe(el));
+            // ---- HEADER SCROLL SHADOW ----
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('scrolled', window.scrollY > 30);
+            });
 
             // ---- SMOOTH SCROLL ----
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1336,15 +1891,13 @@
                     const target = document.querySelector(this.getAttribute('href'));
                     if (target) {
                         e.preventDefault();
-                        const top = target.offsetTop - 20;
-                        window.scrollTo({ top, behavior: 'smooth' });
+                        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
                     }
                 });
             });
 
-            console.log('🌾 NGAN — R for Agricultural Data Analysis loaded.');
+            console.log('🌾 NGAN — Next Generation Agricultural Network (with R resources)');
         })();
     </script>
-
 </body>
 </html>
